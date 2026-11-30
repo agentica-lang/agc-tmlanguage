@@ -26,8 +26,12 @@ code --install-extension agentica.vsix
 
 CI also uploads the `.vsix` of each run as the `agentica-vsix` artifact.
 
+Folding is the editor's default, by indentation: `def`, `if`, `case`, `do` and the other blocks fold from their first line to the line before `end`, and so does a multi-line `|>` chain, whose `|>` lines are indented. A multi-line `def` header folds in two parts, its parameters and then its body from the `) -> Type` line.
+
 The indentation rules are line patterns. Enter after a case arm's `->` indents the body, but nothing outdents the next
-arm; lines inside a heredoc body count like code.
+arm; lines inside a heredoc body count like code. A `def` signature in an `extern` block has no body but still indents the
+next line, and Enter after the first line of a `|>` chain keeps its indent, so the line after the chain needs one outdent.
+A `case` on the right of `=` or after `return` (`text = case r`) and an `extern` block indent like any other block.
 
 ### Publishing
 
