@@ -153,7 +153,7 @@ extern "demo"
     x: Int
   end
 end
-`.split("\n").filter((line) => line.trim() && !/->\\s*[^\\s#]/.test(line));
+`.split("\n").filter((line) => line.trim());
   const indent = (line) => line.match(/^ */)[0].length;
   for (let i = 1; i < program.length; i++) {
     const [before, line] = [program[i - 1], program[i]];
