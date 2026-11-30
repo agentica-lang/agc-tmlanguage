@@ -54,10 +54,17 @@ test("indentation follows blocks", () => {
     "  if xs.any? do |x| ok?(x) end",
     ") -> Result[HTTP.Response]",
     "module Stock",
+    "module Stock # the stock",
     "def first(xs: List[Int], d: Int = 0) -> Int",
     "  xs.each { |x|",
     "  f = ->(x) {",
     "  total = xs.map {",
+    "  text = case r",
+    "  x: Result[Int] = case r",
+    "  n += case r",
+    "  return case s",
+    "extern \"demo\"",
+    "extern module \"jobs\" # c library",
   ];
   const stays = [
     "  total = p.x + 1",
@@ -86,6 +93,14 @@ test("indentation follows blocks", () => {
     ") -> Int = 1",
     "  xs.each { |x| puts(x) }",
     "  f = ->(x) { x * 2 }",
+    "  module = loaded.modules[key]",
+    "    module: String",
+    "  module.imports.map do |m| m end",
+    "  s = \"x = case\"",
+    "  # text = case r",
+    "  ok = a == case_of(x)",
+    "    |> map(&double)",
+    "  total = xs",
   ];
   for (const line of opens) assert.ok(increase.test(line), `should indent after: ${line}`);
   for (const line of stays) assert.ok(!increase.test(line), `should not indent after: ${line}`);
@@ -104,5 +119,45 @@ test("Enter after a case arm arrow indents the body", () => {
   }
   for (const line of ["    ok(v) -> return v", "def area(shape: Shape) -> Float", "  x = y # ->", "  s = \"->\""]) {
     assert.ok(!before.test(line), `should not indent after: ${line}`);
+  }
+});
+
+test("the indent of a formatted program follows the rules line by line", () => {
+  const increase = new RegExp(config.indentationRules.increaseIndentPattern);
+  const decrease = new RegExp(config.indentationRules.decreaseIndentPattern);
+  const program = `
+module Stock
+  def total(items: List[Item]) -> Int
+    module = items.first
+    label = case module.kind
+      Kind.Small -> "small"
+      _ -> "big"
+    end
+    if module.ready?
+      return case label
+        "small" -> 1
+        _ -> 2
+      end
+    elsif module.late?
+      items.each do |item|
+        puts(item)
+      end
+    else
+      puts("none")
+    end
+    0
+  end
+end
+extern "demo"
+  struct Pair
+    x: Int
+  end
+end
+`.split("\n").filter((line) => line.trim());
+  const indent = (line) => line.match(/^ */)[0].length;
+  for (let i = 1; i < program.length; i++) {
+    const [before, line] = [program[i - 1], program[i]];
+    const expected = indent(before) + (increase.test(before) ? 2 : 0) - (decrease.test(line) ? 2 : 0);
+    assert.equal(indent(line), expected, `indent of "${line.trim()}" after "${before.trim()}"`);
   }
 });

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Agentica 0.40.0. CI and the publish workflow check out Agentica at the commit of 0.40.0.
+
+### Added
+
+- Tests for a `|>` that starts a line, the form `agentica fmt` writes for a pipe chain: the operator and the call after it are scoped as in a one-line pipe.
+
+### Fixed
+
+- A variable named `module` (`module = x`, `module: String`, `module.name`) no longer indents the next line; only a `module Name` line does.
+- A `case` that gives a value (`text = case r`, `return case r`) and an `extern` block indent the next line, so their `end` lines up.
+
 ## [0.5.0] - 2026-11-25
 
 Agentica 0.38.0.
