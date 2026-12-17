@@ -47,6 +47,9 @@ test("indentation follows blocks", () => {
     "  else",
     "  while xs.any? do",
     "  for x in xs do",
+    "  comptime if field.type == Int",
+    "  comptime for field in T.members",
+    "  comptime for field in T.members do # each field",
     "  case shape",
     "  xs.map do |item|",
     "  ys.each do # comment",
@@ -55,6 +58,8 @@ test("indentation follows blocks", () => {
     ") -> Result[HTTP.Response]",
     "module Stock",
     "module Stock # the stock",
+    "host module Gpu",
+    "host module Gpu # c library",
     "def first(xs: List[Int], d: Int = 0) -> Int",
     "  xs.each { |x|",
     "  f = ->(x) {",
@@ -70,6 +75,12 @@ test("indentation follows blocks", () => {
     "  total = p.x + 1",
     "  xs.map do |item| item * 2 end",
     "  # do",
+    "  # comptime if x",
+    "host = \"x\"",
+    "  resource = 1",
+    "  host: String",
+    "  comptime_mode = 1",
+    "@Derive(to_map, Orm.row)",
     "  done = 1",
     "  endpoint = 2",
     "  foo() # what to do",
@@ -127,11 +138,19 @@ test("the indent of a formatted program follows the rules line by line", () => {
   const decrease = new RegExp(config.indentationRules.decreaseIndentPattern);
   const program = `
 module Stock
+  @Derivation(row)
   def total(items: List[Item]) -> Int
     module = items.first
     label = case module.kind
       Kind.Small -> "small"
       _ -> "big"
+    end
+    comptime for field in module.members
+      comptime if field.type == Int
+        puts(field.name)
+      else
+        puts("other")
+      end
     end
     if module.ready?
       return case label
@@ -147,6 +166,9 @@ module Stock
     end
     0
   end
+end
+host module Gpu
+  resource Buffer
 end
 extern "demo"
   struct Pair

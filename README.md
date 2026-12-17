@@ -12,7 +12,7 @@ Neovim highlights with tree-sitter instead; see [docs/neovim.md](docs/neovim.md)
 ## VS Code
 
 The repository is also a VS Code extension: the grammar plus a language configuration (`#` comments, bracket pairs,
-indentation after `def`, `if`, `do`, the other block openers and the `) -> Type` line that closes a multi-line `def`
+indentation after `def`, `if`, `comptime if`, `comptime for`, `do`, the other block openers and the `) -> Type` line that closes a multi-line `def`
 header, and words that keep a `?` or `!` suffix).
 
 Install [Agentica from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=agentica-lang.agentica-language)
@@ -29,9 +29,9 @@ CI also uploads the `.vsix` of each run as the `agentica-vsix` artifact.
 The extension sets no folding rules, so the editor folds by indentation: `def`, `if`, `case`, `do` and the other blocks fold from their first line to the line before `end`, and so does a multi-line `|>` chain, whose `|>` lines are indented (a block as `agentica fmt` writes it). A multi-line `def` header folds in two parts, its parameters and then its body from the `) -> Type` line.
 
 The indentation rules are line patterns. Enter after a case arm's `->` indents the body, but nothing outdents the next
-arm; lines inside a heredoc body count like code. A `def` signature in an `extern` block has no body but still indents the
+arm; lines inside a heredoc body count like code. A `def` signature in an `extern` block or a `host module` has no body but still indents the
 next line, and Enter after the first line of a `|>` chain keeps its indent, so the line after the chain needs one outdent.
-A `case` on the right of `=` or after `return` (`text = case r`) and an `extern` block indent like any other block.
+A `case` on the right of `=` or after `return` (`text = case r`), an `extern` block and a `host module` indent like any other block.
 
 ### Publishing
 
@@ -69,6 +69,7 @@ top-level `def`, `struct`, `enum` or `type` line. The path defaults to `../agent
 
 A TextMate grammar matches lines with regular expressions, so it approximates the language:
 
+- An attribute is scoped on a line that starts with `@Name`; the language allows it only above a `struct` or a `def`, which the grammar does not check. An `@` elsewhere in code is left unscoped.
 - A call without `()` before a block (`run do ... end`, `twice { |x| x + 1 }`) is scoped as a function only at a statement
   start or after `=`, `(`, `,` or `|>`; elsewhere it stays a variable.
 - `Family.Member` (`HTTP.Request`, `OpenSSL.Digest`) is scoped by shape: both names are types, as in any type path, and a call on a capitalized name (`Logger.info(x)`) is a module call. The grammar has no list of builtin names, so a user's names color the same way.
