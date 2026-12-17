@@ -58,6 +58,8 @@ test("indentation follows blocks", () => {
     ") -> Result[HTTP.Response]",
     "module Stock",
     "module Stock # the stock",
+    "host module Gpu",
+    "host module Gpu # c library",
     "def first(xs: List[Int], d: Int = 0) -> Int",
     "  xs.each { |x|",
     "  f = ->(x) {",
@@ -74,6 +76,9 @@ test("indentation follows blocks", () => {
     "  xs.map do |item| item * 2 end",
     "  # do",
     "  # comptime if x",
+    "host = \"x\"",
+    "  resource = 1",
+    "  host: String",
     "  comptime_mode = 1",
     "@Derive(to_map, Orm.row)",
     "  done = 1",
@@ -161,6 +166,9 @@ module Stock
     end
     0
   end
+end
+host module Gpu
+  resource Buffer
 end
 extern "demo"
   struct Pair

@@ -379,7 +379,7 @@
         {
           "comment": "An attribute is one line above a struct or a def: `@Derive(to_map, Orm.row)`. Each name is a derivation group, alone or after an import alias.",
           "name": "meta.attribute.agentica",
-          "begin": "^\\s*(@)([A-Z][A-Za-z0-9_]*)",
+          "begin": "^\\s*(@)\\s*([A-Z][A-Za-z0-9_]*)",
           "beginCaptures": {
             "1": { "name": "punctuation.definition.annotation.agentica" },
             "2": { "name": "storage.type.annotation.agentica" }
@@ -387,7 +387,7 @@
           "end": "(?=#)|$",
           "patterns": [
             {
-              "match": "([A-Z][A-Za-z0-9_]*)(\\.)([a-z_][A-Za-z0-9_]*)",
+              "match": "([A-Z][A-Za-z0-9_]*)\\s*(\\.)\\s*([a-z_][A-Za-z0-9_]*)",
               "captures": {
                 "1": { "name": "entity.name.namespace.agentica" },
                 "2": { "name": "punctuation.accessor.agentica" },
@@ -396,6 +396,24 @@
             },
             { "match": "[a-z_][A-Za-z0-9_]*", "name": "entity.name.function.agentica" },
             { "include": "#punctuation" }
+          ]
+        },
+        {
+          "comment": "A host module is top level: `host module Name` in column 0, its members `resource Name` and bodyless defs. `host` is a word only before `module` here.",
+          "name": "meta.host-module.agentica",
+          "begin": "^(host)\\s+(module)\\s+([A-Z][A-Za-z0-9_]*)",
+          "beginCaptures": {
+            "1": { "name": "storage.type.module.agentica" },
+            "2": { "name": "storage.type.module.agentica" },
+            "3": { "name": "entity.name.namespace.agentica" }
+          },
+          "end": "^(end)\\b",
+          "endCaptures": {
+            "1": { "name": "keyword.control.agentica" }
+          },
+          "patterns": [
+            { "include": "#extern-member" },
+            { "include": "$self" }
           ]
         },
         {

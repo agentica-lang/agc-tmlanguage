@@ -32,6 +32,27 @@ end
 struct Pen
 end
 
+@ Derive(key, Orm . row)
+# <- punctuation.definition.annotation.agentica
+# ^^^^^^ storage.type.annotation.agentica
+#             ^^^ entity.name.namespace.agentica
+#                 ^ punctuation.accessor.agentica
+#                   ^^^ entity.name.function.agentica
+struct Spaced
+end
+
+@Derive(  key )
+#         ^^^ entity.name.function.agentica
+#             ^ punctuation.section.parens.agentica
+struct Padded
+end
+
+## Fields.
+@Derivation( fields ) # comment
+#            ^^^^^^ entity.name.function.agentica
+#                      ^^^^^^^^^ comment.line.number-sign.agentica
+def fields_text[T](value: T) -> String = "x"
+
 module Tools
   @Derive(Orm.row)
 #  ^^^^^^ storage.type.annotation.agentica

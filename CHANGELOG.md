@@ -12,7 +12,8 @@ Agentica 0.46.0. CI and the publish workflow check out Agentica at the commit of
 ### Added
 
 - `comptime` (`comptime if`, `comptime for`) is `keyword.control.comptime.agentica`; the language configuration indents after `comptime if` and `comptime for`, as after `if` and `for`.
-- Attributes: a line that starts with `@Name(...)` is `meta.attribute.agentica`, with the `@` as `punctuation.definition.annotation.agentica`, the name as `storage.type.annotation.agentica` and each group name, alone or after an import alias (`Orm.row`), as a function name (`@Derive(to_map, Orm.row)`, `@Derivation(row)`).
+- `host module Name ... end` (Agentica 0.44.0): `host` and `module` are `storage.type.module.agentica`, the name is `entity.name.namespace.agentica`, and `resource Name` and the `def` lines are scoped as in an `extern` block. `host` and `resource` stay plain names elsewhere, and the language configuration indents after a `host module` line.
+- Attributes: a line that starts with `@Name(...)` is `meta.attribute.agentica`, with the `@` as `punctuation.definition.annotation.agentica`, the name as `storage.type.annotation.agentica` and each group name, alone or after an import alias (`Orm.row`), as a function name (`@Derive(to_map, Orm.row)`, `@Derivation(row)`). Spaces after the `@`, around the `.` and inside the parentheses are allowed, as the language does.
 
 ## [0.6.0] - 2026-11-30
 
