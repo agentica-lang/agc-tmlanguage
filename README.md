@@ -69,7 +69,7 @@ top-level `def`, `struct`, `enum` or `type` line. The path defaults to `../agent
 
 A TextMate grammar matches lines with regular expressions, so it approximates the language:
 
-- An attribute is scoped on a line that starts with `@Name`; the language allows it only above a `struct` or a `def`, which the grammar does not check. An `@` elsewhere in code is left unscoped.
+- An attribute is scoped on any line that starts with `@Name`. The language allows it only above a `struct` or a `def`, but the grammar does not check the placement, so an `@Name(...)` line inside a function body is colored too. An `@` elsewhere in a line is left unscoped.
 - A call without `()` before a block (`run do ... end`, `twice { |x| x + 1 }`) is scoped as a function only at a statement
   start or after `=`, `(`, `,` or `|>`; elsewhere it stays a variable.
 - `Family.Member` (`HTTP.Request`, `OpenSSL.Digest`) is scoped by shape: both names are types, as in any type path, and a call on a capitalized name (`Logger.info(x)`) is a module call. The grammar has no list of builtin names, so a user's names color the same way.
