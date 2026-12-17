@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
 Agentica 0.46.0. CI and the publish workflow check out Agentica at the commit of 0.46.0.
 
 ### Added
@@ -70,6 +72,7 @@ Agentica 0.33.0.
 
 - CI and the publish workflow check out Agentica at the commit of 0.33.0.
 
+[0.7.0]: https://github.com/agentica-lang/agc-tmlanguage/releases/tag/0.7.0
 [0.6.0]: https://github.com/agentica-lang/agc-tmlanguage/releases/tag/0.6.0
 [0.5.0]: https://github.com/agentica-lang/agc-tmlanguage/releases/tag/0.5.0
 [0.4.2]: https://github.com/agentica-lang/agc-tmlanguage/releases/tag/0.4.2
