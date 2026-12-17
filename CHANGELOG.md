@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Agentica 0.46.0. CI and the publish workflow check out Agentica at the commit of 0.46.0.
+
+### Added
+
+- `comptime` (`comptime if`, `comptime for`) is `keyword.control.comptime.agentica`; the language configuration indents after `comptime if` and `comptime for`, as after `if` and `for`.
+- Attributes: a line that starts with `@Name(...)` is `meta.attribute.agentica`, with the `@` as `punctuation.definition.annotation.agentica`, the name as `storage.type.annotation.agentica` and each group name, alone or after an import alias (`Orm.row`), as a function name (`@Derive(to_map, Orm.row)`, `@Derivation(row)`).
+
 ## [0.6.0] - 2026-11-30
 
 Agentica 0.40.0. CI and the publish workflow check out Agentica at the commit of 0.40.0.

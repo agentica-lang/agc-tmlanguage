@@ -377,6 +377,28 @@
     "declarations": {
       "patterns": [
         {
+          "comment": "An attribute is one line above a struct or a def: `@Derive(to_map, Orm.row)`. Each name is a derivation group, alone or after an import alias.",
+          "name": "meta.attribute.agentica",
+          "begin": "^\\s*(@)([A-Z][A-Za-z0-9_]*)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.annotation.agentica" },
+            "2": { "name": "storage.type.annotation.agentica" }
+          },
+          "end": "(?=#)|$",
+          "patterns": [
+            {
+              "match": "([A-Z][A-Za-z0-9_]*)(\\.)([a-z_][A-Za-z0-9_]*)",
+              "captures": {
+                "1": { "name": "entity.name.namespace.agentica" },
+                "2": { "name": "punctuation.accessor.agentica" },
+                "3": { "name": "entity.name.function.agentica" }
+              }
+            },
+            { "match": "[a-z_][A-Za-z0-9_]*", "name": "entity.name.function.agentica" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
           "comment": "An extern block is top level: `extern` and its `end` are in column 0. `extern` and `module` are words only here: before the library string.",
           "name": "meta.extern.agentica",
           "begin": "^(extern)\\b(?:\\s+(module)\\b)?(?=\\s+\")",
@@ -644,6 +666,11 @@
           "captures": {
             "1": { "name": "keyword.control.loop.agentica" }
           }
+        },
+        {
+          "comment": "`comptime` is a reserved word; it only starts `comptime if` and `comptime for`.",
+          "match": "\\bcomptime\\b",
+          "name": "keyword.control.comptime.agentica"
         },
         {
           "match": "\\b(if|elsif|else|case)\\b",

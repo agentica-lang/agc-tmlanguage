@@ -12,7 +12,7 @@ Neovim highlights with tree-sitter instead; see [docs/neovim.md](docs/neovim.md)
 ## VS Code
 
 The repository is also a VS Code extension: the grammar plus a language configuration (`#` comments, bracket pairs,
-indentation after `def`, `if`, `do`, the other block openers and the `) -> Type` line that closes a multi-line `def`
+indentation after `def`, `if`, `comptime if`, `comptime for`, `do`, the other block openers and the `) -> Type` line that closes a multi-line `def`
 header, and words that keep a `?` or `!` suffix).
 
 Install [Agentica from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=agentica-lang.agentica-language)
@@ -69,6 +69,7 @@ top-level `def`, `struct`, `enum` or `type` line. The path defaults to `../agent
 
 A TextMate grammar matches lines with regular expressions, so it approximates the language:
 
+- An attribute is scoped on a line that starts with `@Name`; the language allows it only above a `struct` or a `def`, which the grammar does not check. An `@` elsewhere in code is left unscoped.
 - A call without `()` before a block (`run do ... end`, `twice { |x| x + 1 }`) is scoped as a function only at a statement
   start or after `=`, `(`, `,` or `|>`; elsewhere it stays a variable.
 - `Family.Member` (`HTTP.Request`, `OpenSSL.Digest`) is scoped by shape: both names are types, as in any type path, and a call on a capitalized name (`Logger.info(x)`) is a module call. The grammar has no list of builtin names, so a user's names color the same way.
